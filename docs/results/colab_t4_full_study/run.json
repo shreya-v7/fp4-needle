@@ -1,0 +1,55 @@
+{
+  "revision": "2ed0ca9a98ca7bb567b6d74bf459ea01e2e0cea6",
+  "device": "cuda",
+  "gpu": {
+    "name": "Tesla T4",
+    "peak_bandwidth_gb_s": 320.064,
+    "memory_gb": 15.637086208
+  },
+  "seeds": [
+    0
+  ],
+  "full_study": true,
+  "registered": {
+    "dataset": "CIFAR-10",
+    "train_examples": 50000,
+    "test_examples": 10000,
+    "main_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "epochs": 20,
+    "lr_seeds": [
+      0,
+      1
+    ],
+    "depth_seeds": [
+      0,
+      1,
+      2
+    ],
+    "sweep_epochs": 10,
+    "grad_checkpoints": [
+      0,
+      391,
+      1173
+    ],
+    "grad_seed": 0,
+    "sr_draws": 32
+  },
+  "gemv_seed": "rows * 100003 + cols",
+  "mnist": {
+    "seed": 0,
+    "train_examples": 60000,
+    "test_examples": 10000,
+    "epochs": 3
+  },
+  "cifar_test_examples": 10000,
+  "epochs": 3,
+  "train_examples": 50000,
+  "diagnostics": true,
+  "utc": "2026-11-30T05:52:17.536698+00:00"
+}
