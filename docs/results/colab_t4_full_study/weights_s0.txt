@@ -1,0 +1,15 @@
+Using needle backend
+Training 4 configs on cuda(): ['fprop+dgrad+wgrad+w2d', 'fprop+dgrad+wgrad+wsr', 'fprop+dgrad+wgrad+sr+w2d', 'fprop+dgrad+wgrad+sr+wsr']
+  fprop+dgrad+wgrad+w2d    epoch 1: test loss 2.0115  test acc 0.2703  (55s)
+  fprop+dgrad+wgrad+w2d    epoch 2: test loss 11.1685  test acc 0.1052  (109s)
+  fprop+dgrad+wgrad+w2d    epoch 3: test loss 2.1974  test acc 0.1834  (163s)
+  fprop+dgrad+wgrad+wsr    epoch 1: test loss 1.9100  test acc 0.3080  (70s)
+  fprop+dgrad+wgrad+wsr    epoch 2: test loss 2.2517  test acc 0.2007  (140s)
+  fprop+dgrad+wgrad+wsr    epoch 3: test loss 2.1935  test acc 0.1779  (209s)
+  fprop+dgrad+wgrad+sr+w2d epoch 1: test loss 1.7533  test acc 0.3683  (55s)
+  fprop+dgrad+wgrad+sr+w2d epoch 2: test loss 1.6437  test acc 0.4170  (109s)
+  fprop+dgrad+wgrad+sr+w2d epoch 3: test loss 1.6020  test acc 0.4330  (164s)
+  fprop+dgrad+wgrad+sr+wsr epoch 1: test loss 1.7481  test acc 0.3684  (69s)
+  fprop+dgrad+wgrad+sr+wsr epoch 2: test loss 1.6582  test acc 0.4045  (139s)
+  fprop+dgrad+wgrad+sr+wsr epoch 3: test loss 1.6302  test acc 0.4156  (210s)
+Wrote /content/needle-results-cbfef59427/weights_s0.csv
