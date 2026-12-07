@@ -26,8 +26,9 @@ project code; NumPy is used only for the reference quantizer, data loading and t
   forward and backward pass (NVIDIA's 16x16 tiles, Thinking Machines' SR re-quantization) does not help.
   MNIST is too easy to separate the configurations. Details: [`docs/results/extended/verdicts.md`](docs/results/extended/verdicts.md).
 * **Packed NVFP4 weights are 7x smaller** (4.5 bits per weight) with 97.42% vs 97.54% MNIST
-  accuracy. Our FP32 GEMV reaches 84% of the GPU's peak bandwidth; the NVFP4 GEMV kernel was
-  reworked after its first GPU run and is being re-measured.
+  accuracy. Our FP32 GEMV reaches 84% of the GPU's peak bandwidth. The NVFP4 GEMV kernel was slower than
+  dense on its first GPU run; after rework it is 3.0x faster at 4096x4096 and 3.2x at 8192x8192 on a
+  Tesla T4 ([`docs/results/colab_t4_full_study/gemv.csv`](docs/results/colab_t4_full_study/gemv.csv)).
 * **NVFP4 has about 0.8 to 0.9 dB less weight error than MXFP4** on our MNIST and CIFAR-10 MLPs, for 0.25 more
   bits per weight; both keep accuracy within 0.5 points ([`docs/results/mxfp4/`](docs/results/mxfp4)).
 
@@ -138,4 +139,4 @@ These are left as they were in our homework submissions:
   `process_slice` sets `start = shape[dim]` instead of `shape[dim] + start`.
 * `apps/simple_ml.py` `nn_epoch` computes `ReLU(X * W1) * W1`; the second factor should be `W2`.
   We do not use this function.
-* The CUDA matmul uses 4x4 tiles (16 threads per block): correct but slow.
+* The CUDA matmul uses 4x4 tiles (16 threads per block), making it a bit slow.

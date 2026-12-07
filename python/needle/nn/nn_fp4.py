@@ -16,10 +16,12 @@ class QuantizedLinear(Linear):
 
     def __init__(self, in_features, out_features, bias=True, device=None,
                  dtype="float32", config: QuantConfig = QuantConfig()):
+        """Create the layer. Arguments match nn.Linear; `config` selects FP4 rounding."""
         super().__init__(in_features, out_features, bias=bias, device=device, dtype=dtype)
         self.config = config
 
     def forward(self, X):
+        """Return the FP4 matmul of X with the weight, plus the FP32 bias."""
         out = ops.fp4_matmul(X, self.weight, self.config)
         if self.bias is not None:  # same bias handling as nn.Linear.forward
             bias = self.bias.reshape((1, self.out_features))
