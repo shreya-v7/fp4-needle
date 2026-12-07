@@ -26,8 +26,9 @@ project code; NumPy is used only for the reference quantizer, data loading and t
   forward and backward pass (NVIDIA's 16x16 tiles, Thinking Machines' SR re-quantization) does not help.
   MNIST is too easy to separate the configurations. Details: [`docs/results/extended/verdicts.md`](docs/results/extended/verdicts.md).
 * **Packed NVFP4 weights are 7x smaller** (4.5 bits per weight) with 97.42% vs 97.54% MNIST
-  accuracy. Our FP32 GEMV reaches 84% of the GPU's peak bandwidth; the NVFP4 GEMV kernel was
-  reworked after its first GPU run and is being re-measured.
+  accuracy. Our FP32 GEMV reaches 84% of the GPU's peak bandwidth. The NVFP4 GEMV kernel was slower than
+  dense on its first GPU run; after rework it is 3.0x faster at 4096x4096 and 3.2x at 8192x8192 on a
+  Tesla T4 ([`docs/results/colab_t4_full_study/gemv.csv`](docs/results/colab_t4_full_study/gemv.csv)).
 * **NVFP4 has about 0.8 to 0.9 dB less weight error than MXFP4** on our MNIST and CIFAR-10 MLPs, for 0.25 more
   bits per weight; both keep accuracy within 0.5 points ([`docs/results/mxfp4/`](docs/results/mxfp4)).
 
@@ -80,11 +81,35 @@ tests/fp4/              our tests (NumPy and pytest only)
 
 ## Running
 
-**Colab report.** Open [the report notebook](notebooks/fp4_experiments.ipynb) in a fresh runtime.
-Run all for the paired demo, FP4 tests, packed inference, GEMV timings and format comparison.
+**Colab report.** Open the report notebook (`notebooks/fp4_experiments.ipynb`, submitted separately as a
+Colab link and so not part of the code archive) in a fresh runtime. It installs its own dependencies and
+downloads the data, so Run all needs nothing set up beforehand.
+Run all gives the paired demo, FP4 tests, packed inference, GEMV timings and format comparison.
 Set `FULL_STUDY = True` before starting to include the registered five-seed study and sensitivity
 runs. Download the run-specific
 evidence ZIP before disconnecting. Archived measurements above come from earlier executions.
+
+**Requirements** for running outside Colab: Python 3.10 or newer, and
+
+```bash
+python3 -m pip install pybind11 "cmake>=3.27,<4" numpy pytest matplotlib
+```
+
+Nothing else is needed for the CPU backend. The CUDA kernels need a CUDA toolkit; without one they are
+not built and their tests are skipped, and every command below still runs on CPU.
+
+**Data.** The training and inference commands read `data/`, which the notebook fills in automatically.
+To populate it by hand:
+
+```bash
+mkdir -p data && cd data
+curl -LO https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz
+tar xzf cifar-10-python.tar.gz
+for f in train-images-idx3-ubyte train-labels-idx1-ubyte t10k-images-idx3-ubyte t10k-labels-idx1-ubyte; do
+  curl -LO "https://raw.githubusercontent.com/dlsyscourse/hw0/main/data/$f.gz"
+done
+cd ..
+```
 
 **Terminal**, from the repo root (`--device cpu` works for every training command):
 
@@ -138,4 +163,4 @@ These are left as they were in our homework submissions:
   `process_slice` sets `start = shape[dim]` instead of `shape[dim] + start`.
 * `apps/simple_ml.py` `nn_epoch` computes `ReLU(X * W1) * W1`; the second factor should be `W2`.
   We do not use this function.
-* The CUDA matmul uses 4x4 tiles (16 threads per block): correct but slow.
+* The CUDA matmul uses 4x4 tiles (16 threads per block), making it a bit slow.

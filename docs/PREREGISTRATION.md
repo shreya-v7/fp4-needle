@@ -1,5 +1,8 @@
 # Pre-registration: extended experiments
 
+*AI-assisted: drafted with Claude (Anthropic) via Claude Code; the criteria were decided, reviewed
+and committed by the team.*
+
 Written and committed before any of these runs started. The criteria below decide the verdicts; they
 are not changed after seeing results. Every run is reported; none is excluded or repeated.
 

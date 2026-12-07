@@ -1,5 +1,8 @@
 # Bias audit of the training experiments
 
+*AI-assisted: drafted with Claude (Anthropic) via Claude Code; reviewed and checked against the
+code and tests by the team.*
+
 Each row is a way the FP32 vs FP4 comparison could be unfair, what the code does about it, and how
 that is checked. "Test" names a test in `tests/fp4`.
 

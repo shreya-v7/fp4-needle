@@ -25,15 +25,22 @@ class FP4Matmul(TensorOp):
     """
 
     def __init__(self, config: QuantConfig):
+        """Build the op. `config` selects which matmuls round, and how."""
         self.config = config
 
     def compute(self, X, W):
+        """Fprop: return X @ W, rounding both operands first when config.fprop is set."""
         if self.config.fprop:
             X = fake_quant(X, axis=1)   # reduce over `in` = axis 1 of X
             W = fake_quant_2d(W) if self.config.weights == "2d" else fake_quant(W, axis=0)
         return X @ W
 
     def gradient(self, out_grad, node):
+        """Return (dX, dW), rounding the operands of Dgrad and Wgrad as config asks.
+
+        Each product rounds along its own reduction axis, and only the gradient
+        operand dY is ever rounded stochastically; see the class docstring.
+        """
         cfg = self.config
         X, W = (t.realize_cached_data() for t in node.inputs)
         dY = out_grad.realize_cached_data()
@@ -69,4 +76,5 @@ class FP4Matmul(TensorOp):
 
 
 def fp4_matmul(X, W, config: QuantConfig):
+    """Apply FP4Matmul to tensors X (batch, in) and W (in, out)."""
     return FP4Matmul(config)(X, W)
