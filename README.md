@@ -81,11 +81,35 @@ tests/fp4/              our tests (NumPy and pytest only)
 
 ## Running
 
-**Colab report.** Open [the report notebook](notebooks/fp4_experiments.ipynb) in a fresh runtime.
-Run all for the paired demo, FP4 tests, packed inference, GEMV timings and format comparison.
+**Colab report.** Open the report notebook (`notebooks/fp4_experiments.ipynb`, submitted separately as a
+Colab link and so not part of the code archive) in a fresh runtime. It installs its own dependencies and
+downloads the data, so Run all needs nothing set up beforehand.
+Run all gives the paired demo, FP4 tests, packed inference, GEMV timings and format comparison.
 Set `FULL_STUDY = True` before starting to include the registered five-seed study and sensitivity
 runs. Download the run-specific
 evidence ZIP before disconnecting. Archived measurements above come from earlier executions.
+
+**Requirements** for running outside Colab: Python 3.10 or newer, and
+
+```bash
+python3 -m pip install pybind11 "cmake>=3.27,<4" numpy pytest matplotlib
+```
+
+Nothing else is needed for the CPU backend. The CUDA kernels need a CUDA toolkit; without one they are
+not built and their tests are skipped, and every command below still runs on CPU.
+
+**Data.** The training and inference commands read `data/`, which the notebook fills in automatically.
+To populate it by hand:
+
+```bash
+mkdir -p data && cd data
+curl -LO https://www.cs.toronto.edu/~kriz/cifar-10-python.tar.gz
+tar xzf cifar-10-python.tar.gz
+for f in train-images-idx3-ubyte train-labels-idx1-ubyte t10k-images-idx3-ubyte t10k-labels-idx1-ubyte; do
+  curl -LO "https://raw.githubusercontent.com/dlsyscourse/hw0/main/data/$f.gz"
+done
+cd ..
+```
 
 **Terminal**, from the repo root (`--device cpu` works for every training command):
 
