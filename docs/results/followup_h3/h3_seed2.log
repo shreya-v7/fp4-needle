@@ -1,0 +1,15 @@
+Using needle backend
+Training 3 configs on cpu(): ['fp32', 'dgrad', 'dgrad+sr']
+  fp32                     epoch 1: test loss 1.7034  test acc 0.3951  (55s)
+  fp32                     epoch 2: test loss 1.5840  test acc 0.4384  (111s)
+  fp32                     epoch 3: test loss 1.5889  test acc 0.4369  (169s)
+  fp32                     epoch 4: test loss 1.5132  test acc 0.4604  (226s)
+  fp32                     epoch 5: test loss 1.4933  test acc 0.4659  (281s)
+  fp32                     epoch 6: test loss 1.4558  test acc 0.4802  (338s)
+  fp32                     epoch 7: test loss 1.4424  test acc 0.4841  (395s)
+  fp32                     epoch 8: test loss 1.4346  test acc 0.4845  (451s)
+  fp32                     epoch 9: test loss 1.4471  test acc 0.4895  (509s)
+  fp32                     epoch 10: test loss 1.3908  test acc 0.5059  (567s)
+  fp32                     epoch 11: test loss 1.3974  test acc 0.5028  (624s)
+  fp32                     epoch 12: test loss 1.4154  test acc 0.4995  (681s)
+  fp32                     epoch 13: test loss 1.3704  test acc 0.5146  (737s)
